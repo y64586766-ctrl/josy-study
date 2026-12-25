@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.josy.study'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.josy.study'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    sourceSets {
+        main.assets.srcDirs = ["$buildDir/generated/webAssets"]
+    }
+}
+
+tasks.register('copyWebAssets', Copy) {
+    from(rootProject.projectDir) {
+        include 'index.html', 'manifest.json', 'sw.js', 'icon.svg'
+    }
+    into("$buildDir/generated/webAssets")
+}
+preBuild.dependsOn copyWebAssets
