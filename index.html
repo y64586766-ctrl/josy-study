@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="am">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08152f"><meta name="description" content="Josy Study — Grade 9 learning companion">
+<link rel="manifest" href="/manifest.json"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Josy Study</title>
+<style>
+:root{color-scheme:dark;--bg:#071329;--panel:#101f3d;--panel2:#14294e;--blue:#3987ff;--text:#f4f7ff;--muted:#aab8d2;--line:#26395d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#173c78 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif;min-height:100vh}
+header{padding:24px 18px 18px;max-width:900px;margin:auto} .brand{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#2e8cff,#163d91);display:grid;place-items:center;font-size:27px;box-shadow:0 8px 24px #00143b}.brand h1{font-size:23px;margin:0}.brand p{margin:3px 0;color:var(--muted);font-size:13px}
+main{max-width:900px;margin:auto;padding:0 18px 40px}.welcome{margin:12px 0 20px;padding:20px;border:1px solid #31518a;border-radius:22px;background:linear-gradient(120deg,#173c78,#102344)}.welcome h2{margin:0 0 7px;font-size:21px}.welcome p{margin:0;color:#d4e2ff;font-size:14px;line-height:1.6}
+.section-title{font-size:17px;margin:22px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.subject{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:16px;text-align:left;color:var(--text);min-height:112px;cursor:pointer}.subject:active{transform:scale(.98)}.subject .emoji{font-size:25px}.subject strong{display:block;margin-top:9px;font-size:15px}.subject small{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0}.muted{color:var(--muted);font-size:13px;line-height:1.6}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}button{font:inherit}.btn{border:0;border-radius:12px;padding:11px 15px;background:var(--blue);color:white;font-weight:650;cursor:pointer}.btn.secondary{background:var(--panel2);border:1px solid var(--line)}.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.back{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;cursor:pointer}.note{white-space:pre-wrap;line-height:1.8;font-size:15px}.hidden{display:none}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 10px}.tabs button{white-space:nowrap}.quiz-option{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border-radius:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text);cursor:pointer}.quiz-option.correct{border-color:#32c98a}.quiz-option.wrong{border-color:#ff7373}footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">📘</div><div><h1>𝖏𝖔𝖘𝖞 𝖘𝖙𝖚𝖉𝖞</h1><p>Grade 9 • Learn smart, step by step</p></div></div></header>
+<main>
+<section id="home">
+<div class="welcome"><h2>ሰላም! ወደ Josy Study በደህና መጡ 👋</h2><p>ትምህርትህን በቀላሉ አጥና። የትምህርት ክፍል ምረጥና ማስታወሻዎችን እና ልምምዶችን ተጠቀም።</p></div>
+<div class="topline"><h2 class="section-title">📚 ትምህርቶች</h2><span class="muted">Grade 9</span></div>
+<div class="grid" id="subjects"></div>
+<div class="card"><strong>📌 የዛሬ ጥናት</strong><p class="muted">አንድ ትምህርት ምረጥ፣ ማስታወሻውን አንብብ፣ ከዚያ ራስህን በጥያቄ ፈትን።</p></div>
+</section>
+<section id="detail" class="hidden"><div class="topline"><button class="back" id="back">← ተመለስ</button><span class="muted">Josy Study</span></div><h2 id="subjectTitle"></h2><div class="tabs"><button class="btn" id="notesTab">📖 ማስታወሻ</button><button class="btn secondary" id="quizTab">✍️ ልምምድ</button></div><div id="notesPanel"></div><div id="quizPanel" class="hidden"></div></section>
+</main><footer>Josy Study • የትምህርት መርጃ</footer>
+<script>
+const data=[
+ {id:'history',name:'History',am:'ታሪክ',emoji:'🏛️',desc:'ታሪካዊ ክስተቶችና ሰዎች',note:'የታሪክ ማስታወሻ\n\nይህ ክፍል የታሪክ ርዕሶችን ለማጥናት የተዘጋጀ ነው። የመጽሐፍህን ዩኒት እና ገጽ በመከተል ማስታወሻዎችን እዚህ እንጨምራለን።'},
+ {id:'geography',name:'Geography',am:'ጂኦግራፊ',emoji:'🌍',desc:'ምድር፣ አየር ንብረትና ካርታ',note:'የጂኦግራፊ ማስታወሻ\n\nይህ ክፍል የምድርን ገጽታ፣ አየር ንብረት፣ ሀብቶችና ካርታ ንባብ ለማጥናት ይረዳል።'},
+ {id:'citizenship',name:'Citizenship',am:'ሲቪክስ',emoji:'⚖️',desc:'መብት፣ ግዴታና ዴሞክራሲ',note:'የሲቪክስ ማስታወሻ\n\nይህ ክፍል ስለ ዜግነት፣ ሰብዓዊ መብቶች፣ ግዴታዎችና ዴሞክራሲ ለማጥናት የተዘጋጀ ነው።'},
+ {id:'english',name:'English',am:'እንግሊዝኛ',emoji:'🔤',desc:'Grammar, vocabulary and reading',note:'English study\n\nUse this section to review grammar, vocabulary, reading and writing. Detailed unit notes can be added from your textbook.'},
+ {id:'it',name:'ICT',am:'አይሲቲ',emoji:'💻',desc:'ኮምፒውተርና ቴክኖሎጂ',note:'የICT ማስታወሻ\n\nይህ ክፍል ስለ ኮምፒውተር፣ ሶፍትዌር፣ ሃርድዌርና ዲጂታል ቴክኖሎጂ ለማጥናት ይረዳል።'},
+ {id:'science',name:'Science',am:'ሳይንስ',emoji:'🧪',desc:'ሳይንሳዊ ጽንሰ ሐሳቦች',note:'የሳይንስ ማስታወሻ\n\nይህ ክፍል ሳይንሳዊ ጽንሰ ሐሳቦችን፣ ሙከራዎችንና ስሌቶችን ለማጥናት የተዘጋጀ ነው።'}
+];
+const questions={history:[{q:'ታሪክ በዋናነት ምንን ያጠናል?',a:['ያለፉ ክስተቶችን','የወደፊት አየር ሁኔታን','የኬሚካል ቅንጅቶችን'],c:0}],geography:[{q:'ጂኦግራፊ ምንን ያጠናል?',a:['ቋንቋን ብቻ','ምድርንና በላይዋ ያሉ ነገሮችን','ሙዚቃን'],c:1}],citizenship:[{q:'የዜጋ ግዴታ ምሳሌ የትኛው ነው?',a:['ሕግን ማክበር','የሌላውን መብት መጣስ','የሕዝብ ንብረት ማበላሸት'],c:0}],english:[{q:'Choose the correct sentence.',a:['She go to school.','She goes to school.','She going school.'],c:1}],it:[{q:'CPU ምን ይባላል?',a:['Central Processing Unit','Computer Personal User','Control Power Utility'],c:0}],science:[{q:'የሳይንሳዊ ሙከራ ዓላማ ምንድን ነው?',a:['ግምትን መፈተሽ','መረጃን መደበቅ','ውጤትን መቀየር'],c:0}]};
+const grid=document.getElementById('subjects');data.forEach(s=>{const b=document.createElement('button');b.className='subject';b.innerHTML='<span class="emoji">'+s.emoji+'</span><strong>'+s.name+' • '+s.am+'</strong><small>'+s.desc+'</small>';b.onclick=()=>openSubject(s.id);grid.appendChild(b)});
+let current=null;function openSubject(id){current=data.find(x=>x.id===id);document.getElementById('home').classList.add('hidden');document.getElementById('detail').classList.remove('hidden');document.getElementById('subjectTitle').textContent=current.emoji+' '+current.name+' — '+current.am;document.getElementById('notesPanel').innerHTML='<div class="card note"></div>';document.querySelector('#notesPanel .note').textContent=current.note;document.getElementById('quizPanel').classList.add('hidden');document.getElementById('notesPanel').classList.remove('hidden');}
+document.getElementById('back').onclick=()=>{document.getElementById('detail').classList.add('hidden');document.getElementById('home').classList.remove('hidden')};
+document.getElementById('notesTab').onclick=()=>{document.getElementById('notesPanel').classList.remove('hidden');document.getElementById('quizPanel').classList.add('hidden')};
+document.getElementById('quizTab').onclick=()=>{document.getElementById('notesPanel').classList.add('hidden');document.getElementById('quizPanel').classList.remove('hidden');renderQuiz()};
+function renderQuiz(){const qs=questions[current.id]||[];const p=document.getElementById('quizPanel');p.innerHTML='';qs.forEach((q,i)=>{const c=document.createElement('div');c.className='card';const h=document.createElement('strong');h.textContent=(i+1)+'. '+q.q;c.appendChild(h);q.a.forEach((a,j)=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=a;b.onclick=()=>{c.querySelectorAll('button').forEach(x=>x.disabled=true);b.classList.add(j===q.c?'correct':'wrong');const msg=document.createElement('p');msg.className='muted';msg.textContent=j===q.c?'ትክክል! 🎉':'ትክክለኛው መልስ፦ '+q.a[q.c];c.appendChild(msg)};c.appendChild(b)}) ;p.appendChild(c)})}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script></body></html>
