@@ -21,13 +21,13 @@ main{max-width:980px;margin:auto;padding:0 16px 42px}.hero{margin:12px 0 16px;pa
 <main>
 <section id="home">
 <div class="hero"><h2>ሰላም! ወደ Josy Study በደህና መጡ 👋</h2><p>ትምህርትህን በቀላሉ አጥና። ርዕስ ፈልግ፣ ማስታወሻ አንብብ፣ ልምምድ ሥራ። የተቀመጡ ማስታወሻዎችህ በስልክህ ይቆያሉ።</p></div>
-<div class="toolbar"><input id="search" class="search" placeholder="🔎 ትምህርት ወይም ርዕስ ፈልግ..." aria-label="Search lessons"><button class="btn secondary" id="pdfBtn">📄 PDF Reader</button><button class="btn secondary" id="savedBtn">🔖 Saved</button></div>
+<div class="toolbar"><input id="search" class="search" placeholder="🔎 ትምህርት ወይም ርዕስ ፈልግ..." aria-label="Search lessons"><button class="btn secondary" id="pdfBtn">📄 PDF Reader</button><button class="btn secondary" id="savedBtn">🔖 Saved</button><button class="btn secondary" id="calcBtn">🧮 Calculator</button></div>
 <h2 class="section-title">📚 ትምህርቶች • Grade 9</h2><div class="grid" id="subjects"></div>
 <h2 class="section-title">🔎 የፍለጋ ውጤቶች</h2><div id="searchResults" class="muted">ለመፈለግ በላይ ያለውን ይጠቀሙ።</div>
 <div class="panel" style="margin-top:18px"><strong>📌 የጥናት ምክር</strong><p class="muted">አንድ ርዕስ አንብብ፣ ዋና ሐሳቡን በራስህ ቃል ጻፍ፣ ከዚያ የልምምድ ጥያቄዎችን መልስ።</p></div>
 </section>
 <section id="detail" class="hidden"><div class="topline"><button class="back" id="back">← ተመለስ</button><span class="tag">Josy Study • Grade 9</span></div><h2 id="subjectTitle"></h2><div class="tabs"><button class="btn" id="lessonsTab">📚 ርዕሶች</button><button class="btn secondary" id="quizTab">✍️ ልምምድ</button></div><div id="lessonList"></div><div id="lessonView" class="hidden"></div><div id="quizPanel" class="hidden"></div></section>
-<section id="pdfSection" class="hidden"><div class="topline"><button class="back" id="pdfBack">← ተመለስ</button><h2>📄 PDF Reader</h2></div><div class="panel"><p class="muted">ከስልክህ የGrade 9 መጽሐፍ PDF ምረጥ። ፋይሉ በዚህ መተግበሪያ ውስጥ ይከፈታል።</p><input id="pdfFile" type="file" accept="application/pdf" class="search"></div><div id="pdfViewer"></div></section>
+<section id="calcSection" class="hidden"><div class="topline"><button class="back" id="calcBack">← ተመለስ</button><h2>🧮 Calculator</h2></div><div class="panel" style="max-width:420px;margin:16px auto;padding:18px"><div id="calcDisplay" style="background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 12px;text-align:right;font-size:30px;font-weight:700;min-height:72px;overflow-wrap:anywhere">0</div><div id="calcKeys" style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px"></div></div></section><section id="pdfSection" class="hidden"><div class="topline"><button class="back" id="pdfBack">← ተመለስ</button><h2>📄 PDF Reader</h2></div><div class="panel"><p class="muted">ከስልክህ የGrade 9 መጽሐፍ PDF ምረጥ። ፋይሉ በዚህ መተግበሪያ ውስጥ ይከፈታል።</p><input id="pdfFile" type="file" accept="application/pdf" class="search"></div><div id="pdfViewer"></div></section>
 </main><footer>Josy Study • Learn smart, step by step</footer>
 <script>
 const subjects=[
@@ -54,7 +54,7 @@ citizenship:[{q:'የዜጋ ግዴታ ምሳሌ የትኛው ነው?',a:['ሕግ�
 const $=id=>document.getElementById(id);let current=null,activeLesson=null,pdfUrl=null;
 function getSaved(){try{return JSON.parse(localStorage.getItem('josy-saved')||'[]')}catch(e){return []}}
 function saveSaved(a){localStorage.setItem('josy-saved',JSON.stringify(a))}
-function show(id){['home','detail','pdfSection'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function show(id){['home','detail','pdfSection','calcSection'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
 function renderSubjects(){ $('subjects').innerHTML='';subjects.forEach(s=>{const b=document.createElement('button');b.className='subject';b.innerHTML='<span class="emoji">'+s.emoji+'</span><strong>'+s.name+' • '+s.am+'</strong><span class="muted">'+s.desc+'</span><div class="tag">'+s.lessons.length+' lessons</div>';b.onclick=()=>openSubject(s.id);$('subjects').appendChild(b)})}
 function openSubject(id){current=subjects.find(x=>x.id===id);show('detail');$('subjectTitle').textContent=current.emoji+' '+current.name+' — '+current.am;$('lessonView').classList.add('hidden');$('quizPanel').classList.add('hidden');$('lessonList').classList.remove('hidden');renderLessons()}
 function renderLessons(){const box=$('lessonList');box.innerHTML='';current.lessons.forEach((l,i)=>{const b=document.createElement('button');b.className='lesson';b.innerHTML='<strong>📖 '+l[0]+'</strong><span class="muted">ማስታወሻ ለማንበብ ይጫኑ</span>';b.onclick=()=>openLesson(i);box.appendChild(b)})}
@@ -66,6 +66,20 @@ $('back').onclick=()=>show('home');$('lessonsTab').onclick=()=>{$('lessonList').
 $('search').addEventListener('input',search);
 $('themeBtn').onclick=()=>{document.documentElement.classList.toggle('light');localStorage.setItem('josy-theme',document.documentElement.classList.contains('light')?'light':'dark')};
 if(localStorage.getItem('josy-theme')==='light')document.documentElement.classList.add('light');
+
+$('calcBtn').onclick=()=>show('calcSection');$('calcBack').onclick=()=>show('home');
+let calcValue='0',calcStored=null,calcOperator=null,calcFresh=false;
+function calcRender(){$('calcDisplay').textContent=calcValue}
+function calcInput(v){
+ if(v==='C'){calcValue='0';calcStored=null;calcOperator=null;calcFresh=false}
+ else if(v==='⌫'){calcValue=calcValue.length>1?calcValue.slice(0,-1):'0'}
+ else if(v==='.'){if(!calcValue.includes('.'))calcValue+='.'}
+ else if(['+','−','×','÷'].includes(v)){calcStored=Number(calcValue);calcOperator=v;calcFresh=true}
+ else if(v==='='){if(calcOperator!==null&&calcStored!==null){const y=Number(calcValue);let z=calcOperator==='+'?calcStored+y:calcOperator==='−'?calcStored-y:calcOperator==='×'?calcStored*y:y===0?NaN:calcStored/y;calcValue=Number.isFinite(z)?String(Number(z.toFixed(9))):'Error';calcStored=null;calcOperator=null;calcFresh=true}}
+ else {if(calcValue==='Error'||calcFresh){calcValue=v;calcFresh=false}else calcValue=calcValue==='0'?v:calcValue+v}
+ calcRender()
+}
+['C','⌫','÷','7','8','9','×','4','5','6','−','1','2','3','+','0','.','='].forEach(v=>{const b=document.createElement('button');b.className='btn '+(['C','=','+','−','×','÷'].includes(v)?'':'secondary');b.textContent=v;b.style.cssText='min-height:58px;font-size:20px';b.onclick=()=>calcInput(v);$('calcKeys').appendChild(b)});
 $('pdfBtn').onclick=()=>show('pdfSection');$('pdfBack').onclick=()=>show('home');
 $('pdfFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(pdfUrl)URL.revokeObjectURL(pdfUrl);pdfUrl=URL.createObjectURL(f);$('pdfViewer').innerHTML='<iframe class="pdf-frame" title="PDF textbook" src="'+pdfUrl+'"></iframe>'};
 $('savedBtn').onclick=()=>{const box=$('searchResults');show('home');$('search').value='';box.innerHTML='';const saved=getSaved();if(!saved.length){box.textContent='እስካሁን የተቀመጠ ማስታወሻ የለም።';return}saved.forEach(k=>{const [id,n]=k.split(':');const s=subjects.find(x=>x.id===id),l=s?.lessons[Number(n)];if(!s||!l)return;const b=document.createElement('button');b.className='lesson';b.textContent=s.name+' — '+l[0];b.onclick=()=>{openSubject(id);openLesson(Number(n))};box.appendChild(b)})};
