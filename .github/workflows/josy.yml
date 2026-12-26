@@ -12,12 +12,22 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: {gradle-version: '8.7'}
       - name: Build
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          unzip -o "$(ls -t josy*.zip | head -1)" -d project
+          rm -rf project
+          unzip -o josy.zip -d project
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/josy.p12"
+            export KEYSTORE_FILE="$RUNNER_TEMP/josy.p12"
+          else
+            echo "::warning::No keystore secrets; APK is signed with a debug key"
+          fi
           cd project
-          gradle assembleDebug
-          cp app/build/outputs/apk/debug/app-debug.apk ../josy-study.apk
+          gradle assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../josy-study.apk
       - name: Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "josy-${{ github.run_id }}" josy-study.apk --title "Josy study" --notes ""
+        run: gh release create "josy-${{ github.run_id }}" josy-study.apk --title "Josy Study ${{ github.run_number }}" --notes ""
