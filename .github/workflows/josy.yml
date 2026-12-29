@@ -24,6 +24,9 @@ jobs:
           else
             echo "::warning::No keystore secrets; APK is signed with a debug key"
           fi
+          # Apply the latest web UI from the repository to the Android project archive.
+          cp ../index.html project-index.html
+          mv project-index.html project/index.html
           cd project
           gradle assembleRelease
           cp app/build/outputs/apk/release/app-release.apk ../josy-study.apk
